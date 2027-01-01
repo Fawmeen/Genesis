@@ -1,0 +1,9 @@
+{
+  "feature": "003-ai-orchestration",
+  "status": "PLANNED",
+  "dependencies": [
+    "005"
+  ],
+  "accepted_tasks": [],
+  "current_task": "003-T01"
+}

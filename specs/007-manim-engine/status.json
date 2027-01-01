@@ -1,0 +1,11 @@
+{
+  "feature": "007-manim-engine",
+  "status": "PLANNED",
+  "dependencies": [
+    "001",
+    "003",
+    "006"
+  ],
+  "accepted_tasks": [],
+  "current_task": "007-T01"
+}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WGI.AI • Predict the next interval</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#122d39;font:17px/1.55 system-ui,sans-serif}main{max-width:770px;margin:auto;padding:6vh 20px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font-size:14px}header b{font-size:22px;letter-spacing:-1px}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-1.4px;line-height:1.1;margin:36px 0 12px}article{background:white;padding:clamp(14px,4vw,32px);border-radius:18px;margin:24px 0 14px}button{font:inherit;font-weight:600;background:#123a49;color:white;padding:12px 17px;border-radius:9px;border:0;cursor:pointer}button:hover{background:#196457}button:focus-visible{outline:4px solid #f4ac39;outline-offset:3px}#reset{font-size:14px;background:transparent;color:#124a50;text-decoration:underline}small{color:#4c666e}.row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0 0}.cell{background:#edf1f4;border-radius:7px;font-weight:600;padding:10px 0}.mid{background:#1b4857;color:white}.keep{background:#c4efdf;color:#004d3e}.label{font-size:13px;color:#38575e;margin:6px 0 19px}#feedback{padding:0 4px}nav button{flex:1;min-width:105px}strong{color:#006654}#feedback p{margin:8px 0 17px}.result{border-left:3px solid #138467;padding-left:16px}h2{font-size:21px;margin:16px 0 10px}
+</style><main><header><b>WGI.AI</b><span>Binary search</span><button id="reset">Restart lesson</button></header>
+<h1>Which half stays in play?</h1>Use the middle value to decide where the target can still be. Indices start at zero.
+<article><small id="stage"></small><div id="scene"></div><nav id="choices" aria-label="Choose the next interval"></nav><div id="feedback" aria-live="polite"></div></article><small>Offline example. Responses stay in this tab. The first question offers a contrast if you miss it.</small></main>
+<script>
+const el=id=>document.getElementById(id), problems=[[[2,5,8,12,16,23,38],23],[[1,4,9,14,20,31,42],4]];
+function board(a,t,side=''){return '<h2>Target '+t+'</h2><div class="row">'+a.map((v,i)=>'<div class="cell '+(i===3?'mid':(side==='left'&&i<3||side==='right'&&i>3?'keep':''))+'">'+v+'</div>').join('')+'</div><div class="row label">'+a.map((v,i)=>'<span>'+(i===3?'mid':i)+'</span>').join('')+'</div>'}
+function button(name,fn){const b=document.createElement('button');b.textContent=name;b.onclick=fn;return b}
+function show(i){const [a,t]=problems[i];el('stage').textContent=i?'Transfer question · New array':'Prediction · First comparison';el('scene').innerHTML=board(a,t);el('feedback').replaceChildren();el('choices').replaceChildren(...['left','right'].map((s,k)=>button(k?'Right · 4–6':'Left · 0–2',()=>answer(i,s))))}
+function answer(i,s){const [a,t]=problems[i],correct=t>a[3]?'right':'left',ok=s===correct;
+el('choices').replaceChildren();el('scene').innerHTML=board(a,t,correct);
+let msg='<p class="result"><strong>'+(ok?'Correct.':'Check the comparison.')+'</strong> '+t+' is '+(correct==='right'?'greater':'less')+' than '+a[3]+'. Keep the '+correct+' interval, indices '+(correct==='right'?'4–6':'0–2')+'. The midpoint is excluded.</p>';
+if(!ok&&!i){msg+='<strong>When would your choice work?</strong>'+board(a,8,'left')+'<p>Change only the target to 8. Now 8 is less than 12, so your left choice works. For the original target of 23, the right half stays.</p>'}
+if(i) msg+='<p>Transfer score  '+Number(ok)+' / 1. One response is too little to establish mastery.</p>';
+el('feedback').innerHTML=msg;const next=button(i?'Try again':'Try a fresh example',()=>show(i?0:1));el('feedback').append(next);next.focus({preventScroll:true})}
+el('reset').onclick=()=>show(0);show(0);
+</script></html>

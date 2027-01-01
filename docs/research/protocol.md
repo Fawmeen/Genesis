@@ -1,0 +1,7 @@
+# Pilot study plan
+Before real participation obtain guide and institutional approval as applicable, adult informed consent and an agreed retention and deletion plan. Do not collect personal identifiers or raw prompts in evaluation logs. Use anonymous codes. Predefine sample size with the guide. If recruitment is small describe results as exploratory.
+
+Randomly allocate participants to A (prediction plus correct replay) or B (same prediction plus a verified contrast when available). Match teaching time, examples, question count, difficulty and device conditions. Give the same pretest, unfamiliar transfer test and optional delayed test. Balance directions, equality and missing values. Keep all assigned learners in reporting, including those who never err. Report attrition, missing outcomes and actual contrast coverage. Avoid testing on examples already shown.
+
+Primary outcome: compute correct unseen answers divided by eligible unseen questions per participant. Report group means and 100 times (mean B minus mean A) in percentage points with participant-level uncertainty. Do not pool attempts as independent learners. Record pretest differences. Report zero-denominator outcomes separately. Show assignment counts, exclusions, uncertainty and limitations.
+Secondary metrics: recurrence of same error, matched event/total sampled checkpoints, successful videos/requested videos, successful recoveries/eligible failures, median and p95 latency, cache hits/eligible requests and calls per lesson. A working video is not proof of understanding.

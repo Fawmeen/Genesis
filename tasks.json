@@ -1,0 +1,254 @@
+[
+  {
+    "id": "000-T01",
+    "spec": "specs/000-foundation",
+    "difficulty": "easy",
+    "task": "Create docs/setup-audit.md. Inspect the actual checkout, run the offline checks and record environment, commands, gaps and evidence. Documentation only.",
+    "acceptance": "The audit includes the observed offline test counts, paths and any missing dependencies. No application files change."
+  },
+  {
+    "id": "000-T02",
+    "spec": "specs/000-foundation",
+    "difficulty": "medium",
+    "task": "Install permitted dependencies locally if approved. Validate API, typecheck, vitest, production build and browser flow. Capture lockfile and reproducible commands.",
+    "acceptance": "A fresh install can start both apps. Browser test verifies the contrast and original target. Any skipped mandatory check is a blocker."
+  },
+  {
+    "id": "000-T03",
+    "spec": "specs/000-foundation",
+    "difficulty": "medium",
+    "task": "Add CI for lint, contracts and tests with dummy credentials and no live model calls.",
+    "acceptance": "A deliberate failing fixture makes CI fail. The workflow runs on a clean checkout."
+  },
+  {
+    "id": "001-T01",
+    "spec": "specs/001-authentication",
+    "difficulty": "hard",
+    "task": "Implement a token verifier with configured issuer, audience and signature validation. Make local demo mode explicit.",
+    "acceptance": "A valid test identity succeeds. Missing, expired, incorrect issuer and tampered tokens fail closed."
+  },
+  {
+    "id": "001-T02",
+    "spec": "specs/001-authentication",
+    "difficulty": "critical",
+    "task": "Write local owner policies and repository tests for two users. No remote migrations.",
+    "acceptance": "User B cannot read or modify A's records, including by guessed ID, and anonymous access fails."
+  },
+  {
+    "id": "001-T03",
+    "spec": "specs/001-authentication",
+    "difficulty": "medium",
+    "task": "Add a sign-in screen and clear personal caches on logout.",
+    "acceptance": "Signing out prevents private page reload and removes stale personal history."
+  },
+  {
+    "id": "002-T01",
+    "spec": "specs/002-conversations",
+    "difficulty": "medium",
+    "task": "Create local migration and repository with stable cursor and idempotent client message IDs.",
+    "acceptance": "Retrying a send stores one message. Tied timestamps have stable order."
+  },
+  {
+    "id": "002-T02",
+    "spec": "specs/002-conversations",
+    "difficulty": "medium",
+    "task": "Add owner-scoped list, rename and deletion operations with confirmation in the UI.",
+    "acceptance": "Refresh restores the correct conversation. Deleting one leaves another intact."
+  },
+  {
+    "id": "002-T03",
+    "spec": "specs/002-conversations",
+    "difficulty": "hard",
+    "task": "Handle interrupted streams and safe continuation by request ID.",
+    "acceptance": "A broken stream is visible as incomplete and retry does not duplicate messages or switch owners."
+  },
+  {
+    "id": "003-T01",
+    "spec": "specs/003-ai-orchestration",
+    "difficulty": "hard",
+    "task": "Extend the optional graph into a typed router for text, research, widget and video requests. Provide fixture adapters.",
+    "acceptance": "Each mode reaches its own branch. Unsupported topics have an honest fallback. Text never enqueues video."
+  },
+  {
+    "id": "003-T02",
+    "spec": "specs/003-ai-orchestration",
+    "difficulty": "hard",
+    "task": "Create local-first provider interface with explicit free-only opt-in, call budget, timeout and one repair for bad output.",
+    "acceptance": "A 429, missing key or invalid model response never invokes a paid fallback or loops forever."
+  },
+  {
+    "id": "003-T03",
+    "spec": "specs/003-ai-orchestration",
+    "difficulty": "hard",
+    "task": "Expose versioned progress, answer and failure events. Persist resumable jobs by thread identifier when configured.",
+    "acceptance": "A forced restart cannot publish two artifacts. The learner can still read completed text after a widget error."
+  },
+  {
+    "id": "004-T01",
+    "spec": "specs/004-web-research",
+    "difficulty": "medium",
+    "task": "Add explicit search control, quota check, opt-in adapter and stub responses.",
+    "acceptance": "Search disabled makes zero external calls. Enabled fixture returns deduplicated source IDs."
+  },
+  {
+    "id": "004-T02",
+    "spec": "specs/004-web-research",
+    "difficulty": "hard",
+    "task": "Resolve citation IDs against the current retrieval result. Only allow safe HTTP or HTTPS links and treat results as data.",
+    "acceptance": "Unknown IDs, fabricated URLs and unsafe link schemes cannot become citations."
+  },
+  {
+    "id": "004-T03",
+    "spec": "specs/004-web-research",
+    "difficulty": "medium",
+    "task": "Show source titles, links and retrieval time. Label a failed retrieval and avoid unsupported current claims.",
+    "acceptance": "A timed-out search shows a visible warning and zero invented sources."
+  },
+  {
+    "id": "005-T01",
+    "spec": "specs/005-lesson-engine",
+    "difficulty": "hard",
+    "task": "Extend the practice request into a typed internal LessonSpec with immutable revision, inputs, step IDs and objective. Add public views.",
+    "acceptance": "A changed target creates a new revision. No expected answer or future state is present in a public checkpoint."
+  },
+  {
+    "id": "005-T02",
+    "spec": "specs/005-lesson-engine",
+    "difficulty": "medium",
+    "task": "Test inclusive bounds, lower midpoint, duplicate match-any, equality, empty input rejection and absent targets. Retain the existing oracle.",
+    "acceptance": "For [2,5,8,12,16,23,38] with target 23, midpoints are 3 and 5. Invalid arrays return 422."
+  },
+  {
+    "id": "005-T03",
+    "spec": "specs/005-lesson-engine",
+    "difficulty": "hard",
+    "task": "Add contract fixtures and generated TypeScript representations for allowed event types.",
+    "acceptance": "The same fixture produces matching step IDs in lesson, widget and storyboard. Version mismatch is rejected."
+  },
+  {
+    "id": "006-T01",
+    "spec": "specs/006-wgi-engine",
+    "difficulty": "medium",
+    "task": "Extract the existing board into a registered widget and add step, back, reset and guided playback with prediction pauses.",
+    "acceptance": "Going backward restores the exact interval. Autoplay cannot reveal an unanswered checkpoint."
+  },
+  {
+    "id": "006-T02",
+    "spec": "specs/006-wgi-engine",
+    "difficulty": "hard",
+    "task": "Bind edited inputs to a new revision and preserve the previous lesson for comparison. Prevent stale responses.",
+    "acceptance": "A slow previous response never overwrites a newer revision and input edits cause zero LLM requests."
+  },
+  {
+    "id": "006-T03",
+    "spec": "specs/006-wgi-engine",
+    "difficulty": "medium",
+    "task": "Add keyboard labels, status announcements, reduced motion and narrow-screen tests.",
+    "acceptance": "All actions work by keyboard. The board stays readable at 360px and cues work without color."
+  },
+  {
+    "id": "007-T01",
+    "spec": "specs/007-manim-engine",
+    "difficulty": "critical",
+    "task": "Create local jobs migration with owner, unique key, lease, fencing token, attempts and status. Add enqueue, poll and cancel endpoints.",
+    "acceptance": "Two simultaneous claims have one winner. A stale worker cannot complete a reclaimed job. Duplicate requests reuse one job."
+  },
+  {
+    "id": "007-T02",
+    "spec": "specs/007-manim-engine",
+    "difficulty": "critical",
+    "task": "Implement trusted binary search template and isolated renderer with restricted resources, no secrets and no network. Validate MP4 and event times.",
+    "acceptance": "One real local video shows correct representative frames. Rendering times out cleanly. Model code and shell input are rejected."
+  },
+  {
+    "id": "007-T03",
+    "spec": "specs/007-manim-engine",
+    "difficulty": "hard",
+    "task": "Generate optional local narration from approved text, merge, verify, upload privately and synchronize player by revision and event ID.",
+    "acceptance": "Merged video wins when available. TTS failure yields labeled silent output. Upload retries avoid rerender. Changing revisions invalidates old timelines."
+  },
+  {
+    "id": "008-T01",
+    "spec": "specs/008-assessment-engine",
+    "difficulty": "hard",
+    "task": "Store canonical state server-side, issue a checkpoint token and return only visible data. Remove practice shortcuts in study mode.",
+    "acceptance": "Submitting stale or foreign tokens fails. Client cannot skip ahead or score the same attempt twice."
+  },
+  {
+    "id": "008-T02",
+    "spec": "specs/008-assessment-engine",
+    "difficulty": "medium",
+    "task": "Record first answer, outcome, step ID, topic and revision. Permit replay with a distinct event type.",
+    "acceptance": "Changing a client score field cannot change the server result. Replays do not replace first answers."
+  },
+  {
+    "id": "008-T03",
+    "spec": "specs/008-assessment-engine",
+    "difficulty": "hard",
+    "task": "Generate unseen balanced test items with left, right, match and eventual absence cases. Separate these from worked examples.",
+    "acceptance": "Held-out inputs never appear in training. Transfer answers are hidden until submission."
+  },
+  {
+    "id": "009-T01",
+    "spec": "specs/009-counterfactual-engine",
+    "difficulty": "hard",
+    "task": "Extend the existing one-input contrast to verified candidate selection, with immutable before state and policy metadata.",
+    "acceptance": "For 23 versus 12 and a left answer, changing only target to 8 produces left. All previous decisions and the active interval match."
+  },
+  {
+    "id": "009-T02",
+    "spec": "specs/009-counterfactual-engine",
+    "difficulty": "hard",
+    "task": "Add explicit no-valid-example fallback and compare results against the independent oracle across boundaries.",
+    "acceptance": "When no valid target exists replay is used. A correct answer never creates a contrast. Original lesson never mutates."
+  },
+  {
+    "id": "009-T03",
+    "spec": "specs/009-counterfactual-engine",
+    "difficulty": "hard",
+    "task": "Add separate BFS and FIFO adapters, fixtures and UI. Fix BFS discovery at enqueue and FIFO eviction at oldest insertion. Document allowed changes.",
+    "acceptance": "Both topics provide one verified contrast and one fallback example. A FIFO hit never changes insertion order."
+  },
+  {
+    "id": "010-T01",
+    "spec": "specs/010-learning-memory",
+    "difficulty": "medium",
+    "task": "Aggregate by user, concept and version with eligible first attempts only.",
+    "acceptance": "Retrying one question cannot inflate counts. An empty history shows insufficient evidence."
+  },
+  {
+    "id": "010-T02",
+    "spec": "specs/010-learning-memory",
+    "difficulty": "medium",
+    "task": "Introduce a configurable threshold and show the supporting counts and prerequisite link.",
+    "acceptance": "No permanent ability label is inferred. Suggestions can be dismissed."
+  },
+  {
+    "id": "010-T03",
+    "spec": "specs/010-learning-memory",
+    "difficulty": "hard",
+    "task": "Implement owner-confirmed reset of progress including derived aggregates with retention documented.",
+    "acceptance": "After reset no old recommendation remains and another user is unaffected."
+  },
+  {
+    "id": "011-T01",
+    "spec": "specs/011-evaluation",
+    "difficulty": "hard",
+    "task": "Implement fixed assignment per anonymous participant and equivalent prompts, time limits and transfer items in each arm.",
+    "acceptance": "Only the feedback intervention differs. Learners with no errors remain in the analysis."
+  },
+  {
+    "id": "011-T02",
+    "spec": "specs/011-evaluation",
+    "difficulty": "medium",
+    "task": "Implement export validation, per-person accuracy, group means, percentage-point gap, uncertainty and missing-data report.",
+    "acceptance": "A hand-checked synthetic fixture matches the report. Invalid denominators fail and synthetic results are labeled."
+  },
+  {
+    "id": "011-T03",
+    "spec": "specs/011-evaluation",
+    "difficulty": "medium",
+    "task": "Add benchmark for event mismatch, generation latency, repair rate, cache hits and provider calls. Write demo protocol.",
+    "acceptance": "Every rate has a denominator. No real learner identifiers or unsupported effectiveness claims are published."
+  }
+]

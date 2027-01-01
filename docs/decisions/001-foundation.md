@@ -1,0 +1,2 @@
+# Decision 001 | Greenfield learning application
+Accepted for the starter. Build from scratch. Keep Next.js and FastAPI separate, use deterministic computation for assessed states, and introduce LangGraph where retries or conditional branches justify it. Keep renderer processes separate from chat. Start with binary search and one verifiable teaching intervention. Trade-off: bounded topic support. Add new topics through independently tested adapters. Revisit infrastructure only after measuring queue pressure, database contention or storage use.

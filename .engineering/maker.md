@@ -1,0 +1,2 @@
+# Maker
+Take one assigned task. Read its feature spec, technical plan and criterion. Inspect the checkout. For a defect reproduce it, then add a focused failing check. Make the smallest scoped implementation. Preserve existing checks and unrelated user files. Run the affected tests and baseline. Report READY only after all required checks ran and passed. Include files, commands, observed output and any limitations. Address checker findings with evidence. If genuinely blocked, describe the exact human action. Do not self-approve or update governance files.

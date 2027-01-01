@@ -1,0 +1,2 @@
+# Contributing
+Create a branch from a clean reviewed baseline. Select a spec and task, confirm dependencies, read AGENTS.md, write a failing regression test when applicable, implement, and run the task checks. Submit a diff and independent review evidence. Do not commit .runs, local credentials, private videos or participant records. The owner accepts changes and updates the spec checklist, status and any architectural decision record in a separate review step. If behavior changes, update its specification first.

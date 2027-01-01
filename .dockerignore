@@ -1,0 +1,8 @@
+**
+!requirements.txt
+!apps/
+!apps/api/
+!apps/api/*.py
+!packages/
+!packages/**/*.py
+!packages/*.py

@@ -1,0 +1,10 @@
+{
+  "feature": "010-learning-memory",
+  "status": "PLANNED",
+  "dependencies": [
+    "002",
+    "008"
+  ],
+  "accepted_tasks": [],
+  "current_task": "010-T01"
+}

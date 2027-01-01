@@ -1,0 +1,9 @@
+{
+  "feature": "009-counterfactual-engine",
+  "status": "PLANNED",
+  "dependencies": [
+    "008"
+  ],
+  "accepted_tasks": [],
+  "current_task": "009-T01"
+}

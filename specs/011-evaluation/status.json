@@ -1,0 +1,11 @@
+{
+  "feature": "011-evaluation",
+  "status": "PLANNED",
+  "dependencies": [
+    "007",
+    "009",
+    "010"
+  ],
+  "accepted_tasks": [],
+  "current_task": "011-T01"
+}

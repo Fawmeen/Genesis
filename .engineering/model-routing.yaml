@@ -1,0 +1,8 @@
+{
+ "easy":{"maker":"light","checker":"standard"},
+ "medium":{"maker":"standard","checker":"advanced"},
+ "hard":{"maker":"advanced","checker":"advanced"},
+ "critical":{"maker":"strongest","checker":"strongest"},
+ "tiers":["light","standard","advanced","strongest"],
+ "max_rounds":3
+}

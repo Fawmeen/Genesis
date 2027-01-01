@@ -1,0 +1,10 @@
+{
+  "feature": "008-assessment-engine",
+  "status": "PLANNED",
+  "dependencies": [
+    "001",
+    "006"
+  ],
+  "accepted_tasks": [],
+  "current_task": "008-T01"
+}
