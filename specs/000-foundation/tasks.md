@@ -1,6 +1,6 @@
 # Ordered delivery
 
-- [ ] **000-T01** (easy) Create docs/setup-audit.md. Inspect the actual checkout, run the offline checks and record environment, commands, gaps and evidence. Documentation only. Verify AC1.
+- [x] **000-T01** (easy) Create docs/setup-audit.md. Inspect the actual checkout, run the offline checks and record environment, commands, gaps and evidence. Documentation only. Verify AC1.
 
 - [ ] **000-T02** (medium) Install permitted dependencies locally if approved. Validate API, typecheck, vitest, production build and browser flow. Capture lockfile and reproducible commands. Verify AC2.
 
