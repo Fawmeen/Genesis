@@ -1,5 +1,5 @@
 import unittest,itertools
-from packages.learning_engine.binary import trace,contrast
+from packages.learning_engine.binary import Step, trace, contrast
 from packages.visualization_engine.scene import storyboard
 A=[2,5,8,12,16,23,38]
 class Binary(unittest.TestCase):
@@ -7,6 +7,35 @@ class Binary(unittest.TestCase):
         self.assertEqual([s.mid for s in trace(A,23)],[3,5])
         self.assertEqual(contrast(A,23,0,"left")["target"],8)
         self.assertIsNone(contrast(A,23,0,"right"))
+
+    def test_inclusive_bounds_keep_both_endpoints_searchable(self):
+        self.assertEqual(trace(A, 2), [
+            Step(0, 0, 6, 3, "left"),
+            Step(1, 0, 2, 1, "left"),
+            Step(2, 0, 0, 0, "found"),
+        ])
+        self.assertEqual(trace(A, 38), [
+            Step(0, 0, 6, 3, "right"),
+            Step(1, 4, 6, 5, "right"),
+            Step(2, 6, 6, 6, "found"),
+        ])
+
+    def test_even_interval_uses_lower_midpoint(self):
+        self.assertEqual(trace([2, 5, 8, 12], 5), [Step(0, 0, 3, 1, "found")])
+
+    def test_equality_stops_at_the_encountered_duplicate(self):
+        self.assertEqual(trace([1, 2, 2, 2, 3], 2), [Step(0, 0, 4, 2, "found")])
+
+    def test_absent_targets_exhaust_the_interval(self):
+        cases = (
+            (1, [Step(0, 0, 2, 1, "left"), Step(1, 0, 0, 0, "left")]),
+            (4, [Step(0, 0, 2, 1, "left"), Step(1, 0, 0, 0, "right")]),
+            (9, [Step(0, 0, 2, 1, "right"), Step(1, 2, 2, 2, "right")]),
+        )
+        for target, expected in cases:
+            with self.subTest(target=target):
+                self.assertEqual(trace([2, 5, 8], target), expected)
+
     def test_wrong_interval(self):
         self.assertIsNone(contrast([1],1,0,"right"))
         with self.assertRaises(ValueError):contrast(A,23,-1,"left")

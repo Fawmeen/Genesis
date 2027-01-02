@@ -4,6 +4,6 @@
   "dependencies": [
     "000"
   ],
-  "accepted_tasks": ["005-T01"],
-  "current_task": "005-T02"
+  "accepted_tasks": ["005-T01", "005-T02"],
+  "current_task": "005-T03"
 }
