@@ -1,5 +1,5 @@
 """The reference algorithm owns every assessed decision. Intervals are inclusive."""
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from typing import Literal
 
 Choice = Literal["left", "right", "found"]
@@ -12,7 +12,7 @@ class Step:
     mid: int
     expected: Choice
     def public(self):
-        return {k:v for k,v in asdict(self).items() if k!="expected"}
+        return {"index": self.index, "lo": self.lo, "hi": self.hi, "mid": self.mid}
 
 def validate(values, target):
     if not isinstance(values,(list,tuple)) or not 1 <= len(values) <= 31:
