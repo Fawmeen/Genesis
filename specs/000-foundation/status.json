@@ -1,7 +1,7 @@
 {
   "feature": "000-foundation",
-  "status": "IN_PROGRESS",
+  "status": "ACCEPTED",
   "dependencies": [],
-  "accepted_tasks": ["000-T01", "000-T02"],
-  "current_task": "000-T03"
+  "accepted_tasks": ["000-T01", "000-T02", "000-T03"],
+  "current_task": null
 }

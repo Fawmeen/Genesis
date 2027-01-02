@@ -1,0 +1,32 @@
+name: Offline CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install check dependencies
+        run: |
+          python -m pip install -r requirements.txt jsonschema==4.23.0 ruff==0.11.13
+          npm --prefix apps/web ci --no-audit --no-fund
+      - name: Run checks without networking
+        # Keep the runner UID and block elevation after creating an empty network namespace.
+        run: |
+          sudo unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" \
+            --init-groups --no-new-privs env PATH="$PATH" CI=true \
+            OPENAI_API_KEY=ci-dummy CODEX_API_KEY=ci-dummy NEXT_TELEMETRY_DISABLED=1 \
+            bash ci/checks.sh
